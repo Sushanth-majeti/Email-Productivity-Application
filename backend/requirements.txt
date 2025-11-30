@@ -1,0 +1,48 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+sqlalchemy==2.0.23
+aiosqlite==0.19.0
+
+# Pydantic
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# AI Libraries - UPDATED FOR COMPATIBILITY
+openai==1.3.9
+anthropic==0.7.4
+httpx==0.25.2
+
+# Uploads / Forms
+python-multipart==0.0.6
+
+# WebSockets
+websockets==12.0
+
+# Utilities
+python-dateutil==2.8.2
+
+# Google + Outlook Integrations
+google-auth-oauthlib==1.1.0
+google-auth-httplib2==0.2.0
+google-api-python-client==2.108.0
+msal==1.24.1
+
+# HTTP
+requests==2.31.0
+
+# JWT Auth
+python-jose[cryptography]==3.3.0
+
+# Password Hashing
+bcrypt==4.0.1
+passlib[bcrypt,argon2]==1.7.4
+argon2-cffi==23.1.0
+
+python-dotenv==1.0.0
+email-validator==2.1.0
+
+# Migrations
+alembic==1.12.1
+
+
+pytz>=2023.3

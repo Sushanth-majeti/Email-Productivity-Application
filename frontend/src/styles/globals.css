@@ -1,0 +1,566 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Google Sans', Roboto, system-ui, sans-serif;
+  background-color: #F8F9FA;
+  color: #202124;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #F8F9FA;
+}
+
+/* Loading container - properly centered */
+.loading-container {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-radius: 2rem;
+  background: white;
+  border: 1px solid #E0E0E0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 0 auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #202124;
+}
+
+.logo-loader {
+  width: 80px;
+  height: 80px;
+  background: #E8F0FE;
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  font-size: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid #E0E0E0;
+  border-top: 3px solid #1A73E8;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1.5rem;
+}
+
+.loading-text {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #202124;
+}
+
+.loading-subtext {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+  color: #5F6368;
+}
+
+.loading-features {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.feature-pill {
+  background: #FFFFFF;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  border: 1px solid #E0E0E0;
+  color: #202124;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Main app styling */
+.app-container {
+  min-height: 100vh;
+  background-color: #F8F9FA;
+}
+
+/* Form and input styling to ensure text is visible */
+input, textarea, select {
+  color: #202124 !important;
+  background-color: #FFFFFF !important;
+  border-color: #E0E0E0 !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #9AA0A6 !important;
+}
+
+/* Ensure buttons and interactive elements have proper contrast */
+button {
+  color: inherit;
+}
+
+/* Card and container styling for light backgrounds */
+.card, .container, .panel {
+  background-color: #FFFFFF;
+  color: #202124;
+  border-color: #E0E0E0;
+  border-radius: 0.5rem;
+}
+
+/* FIXED: Column layout improvements - CRITICAL CHANGES */
+.column-container {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start; /* Align columns to top */
+  min-height: auto; /* Remove fixed min-height */
+  height: auto; /* Let content determine height */
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border-radius: 0.5rem;
+  border: 1px solid #E0E0E0;
+  box-shadow: none;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  flex-shrink: 0;
+}
+
+.column-content {
+  flex: 1;
+  overflow: visible; /* Allow content to determine height */
+  min-height: auto;
+  height: auto; /* Let content determine height */
+}
+
+/* Specific fixes for common layouts */
+.prompt-manager-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  min-height: auto;
+  height: auto; /* Let content determine height */
+}
+
+.prompt-list-column {
+  flex: 0 0 40%;
+  background: #FFFFFF;
+  border-radius: 0.5rem;
+  border: 1px solid #E0E0E0;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow: visible;
+}
+
+.prompt-editor-column {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 0.5rem;
+  border: 1px solid #E0E0E0;
+  height: auto !important;
+  min-height: auto !important;
+  overflow: visible;
+}
+
+.email-inbox-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  min-height: auto;
+  height: auto; /* Let content determine height */
+}
+
+.email-list-column {
+  flex: 0 0 35%;
+  background: #FFFFFF;
+  border-radius: 0.5rem;
+  border: 1px solid #E0E0E0;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow: visible;
+}
+
+.email-detail-column {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 0.5rem;
+  border: 1px solid #E0E0E0;
+  height: auto !important;
+  min-height: auto !important;
+  overflow: visible;
+}
+
+/* NEW: Content-based height classes */
+.content-based-height {
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+}
+
+.self-stretch {
+  align-self: stretch;
+}
+
+/* Fix for scrollable areas - only apply when needed */
+.scrollable-content {
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Only use fixed height when explicitly needed */
+.fixed-height-scroll {
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+/* Content-based height utilities */
+.content-height {
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+}
+
+.auto-height {
+  height: auto !important;
+  min-height: auto !important;
+}
+
+/* Remove unnecessary white space at bottom of columns */
+.no-extra-space {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+/* Ensure proper spacing in flex layouts */
+.flex-column {
+  display: flex;
+  flex-direction: column;
+  height: auto; /* Let content determine height */
+}
+
+.flex-column > * {
+  flex-shrink: 0; /* Prevent items from shrinking */
+}
+
+/* NEW: Flex container that allows natural heights */
+.flex-natural {
+  display: flex;
+  align-items: flex-start;
+  height: auto;
+  min-height: auto;
+}
+
+/* NEW: Individual column styling for independent heights */
+.column-independent {
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  align-self: flex-start;
+}
+
+/* Dark mode support - disabled for Gmail-style light theme */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #F8F9FA;
+    color: #202124;
+  }
+  
+  .card, .container, .panel {
+    background-color: #FFFFFF;
+    color: #202124;
+    border-color: #E0E0E0;
+  }
+  
+  input, textarea, select {
+    color: #202124 !important;
+    background-color: #FFFFFF !important;
+    border-color: #E0E0E0 !important;
+  }
+
+  .column {
+    background-color: #FFFFFF;
+    border-color: #E0E0E0;
+  }
+
+  .prompt-list-column,
+  .prompt-editor-column,
+  .email-list-column,
+  .email-detail-column {
+    background-color: #FFFFFF;
+    border-color: #E0E0E0;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .loading-container {
+    padding: 2rem 1rem;
+    margin: 1rem;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-top: 2rem;
+  }
+
+  .loading-text {
+    font-size: 2rem;
+  }
+
+  .loading-features {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .feature-pill {
+    width: 200px;
+  }
+
+  /* Stack columns on mobile */
+  .column-container,
+  .prompt-manager-layout,
+  .email-inbox-layout {
+    flex-direction: column;
+    gap: 1rem;
+    height: auto;
+  }
+
+  .prompt-list-column,
+  .email-list-column {
+    flex: none;
+    width: 100%;
+    height: auto !important; /* Content-based height on mobile */
+    max-height: none !important; /* Remove max height constraint */
+  }
+
+  .prompt-editor-column,
+  .email-detail-column {
+    flex: none;
+    width: 100%;
+    height: auto !important; /* Content-based height on mobile */
+  }
+}
+
+/* Provider Connection Styles */
+.provider-connection {
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  border: 1px solid #E0E0E0;
+  padding: var(--space-6);
+  color: #202124;
+  height: auto;
+}
+
+.connection-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.connection-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #202124;
+  margin-bottom: var(--space-2);
+}
+
+.connection-header p {
+  color: #5F6368;
+}
+
+.providers-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.provider-card {
+  border: 1px solid #E0E0E0;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  transition: all 0.2s;
+  color: #202124;
+  height: auto;
+}
+
+.provider-card:hover {
+  border-color: #1A73E8;
+  box-shadow: var(--shadow-sm);
+}
+
+.provider-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.provider-icon {
+  font-size: 1.5rem;
+}
+
+.provider-info {
+  flex: 1;
+}
+
+.provider-info h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #202124;
+  margin-bottom: var(--space-1);
+}
+
+.provider-info p {
+  color: #5F6368;
+  font-size: 0.875rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.status-connected {
+  background: #E6F4EA;
+  color: #137333;
+  border: 1px solid #D3E8DD;
+}
+
+.status-disconnected {
+  background: #F8F9FA;
+  color: #5F6368;
+  border: 1px solid #E0E0E0;
+}
+
+.provider-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.connection-info {
+  background: #F8F9FA;
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  color: #202124;
+  height: auto;
+}
+
+.connection-info h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #202124;
+  margin-bottom: var(--space-2);
+}
+
+.connection-info ul {
+  list-style-type: disc;
+  margin-left: var(--space-4);
+  color: #5F6368;
+}
+
+.connection-info li {
+  margin-bottom: var(--space-1);
+}
+
+/* Additional utility classes for text visibility */
+.text-dark {
+  color: #202124 !important;
+}
+
+.text-light {
+  color: #5F6368 !important;
+}
+
+.bg-light {
+  background-color: #FFFFFF !important;
+  color: #202124 !important;
+}
+
+/* New utility classes for content-based layouts */
+.h-fit {
+  height: fit-content !important;
+}
+
+.h-auto {
+  height: auto !important;
+}
+
+.min-h-0 {
+  min-height: 0 !important;
+}
+
+.min-h-auto {
+  min-height: auto !important;
+}
+
+.max-h-none {
+  max-height: none !important;
+}
+
+.flex-initial {
+  flex: 0 1 auto !important;
+}
+
+/* Remove extra padding and margins that cause white space */
+.compact {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.no-extra-padding {
+  padding: 0 !important;
+}
+
+.no-extra-margin {
+  margin: 0 !important;
+}
+
+/* NEW: Critical fixes for independent column heights */
+.column-fix {
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.layout-fix {
+  height: auto !important;
+  min-height: auto !important;
+  align-items: flex-start;
+}
+
+/* Ensure background gradient shows through */
+.background-visible {
+  background: transparent !important;
+}
